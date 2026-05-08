@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "plugins": [
+    {
+      "id": "superpowers@claude-plugins-official",
+      "name": "Superpowers",
+      "description": "Brainstorming, planning, TDD, debugging, code review skills",
+      "author": "Jesse Vincent",
+      "homepage": "https://github.com/obra/superpowers",
+      "tags": ["workflow", "skills"],
+      "recommendedFor": ["frontend", "backend"]
+    },
+    {
+      "id": "context7@claude-plugins-official",
+      "name": "Context7",
+      "description": "Up-to-date library documentation lookup directly in Claude Code",
+      "homepage": "https://context7.com",
+      "tags": ["docs"],
+      "requiresEnv": [
+        {
+          "name": "CONTEXT7_API_KEY",
+          "label": "Context7 API Key",
+          "instructions": "Sign up at context7.com → Dashboard → API Keys (free tier available).",
+          "placeholder": "ctx7sk-...",
+          "docsUrl": "https://context7.com/api"
+        }
+      ]
+    },
+    {
+      "id": "template-bridge@template-bridge-marketplace",
+      "name": "Template Bridge",
+      "description": "413+ specialist agent templates from claude-code-templates",
+      "author": "Igor Maslennikov",
+      "homepage": "https://github.com/maslennikov-ig/template-bridge",
+      "tags": ["agents"],
+      "marketplace": {
+        "id": "template-bridge-marketplace",
+        "source": { "source": "github", "repo": "maslennikov-ig/template-bridge" }
+      }
+    },
+    {
+      "id": "frontend-design@claude-code-plugins",
+      "name": "Frontend Design",
+      "description": "Distinctive, production-grade frontend interfaces with bold aesthetics — avoids generic AI design",
+      "author": "Anthropic",
+      "homepage": "https://github.com/anthropics/claude-code/tree/main/plugins/frontend-design",
+      "tags": ["ui", "skills"],
+      "recommendedFor": ["frontend"],
+      "marketplace": {
+        "id": "claude-code-plugins",
+        "source": { "source": "github", "repo": "anthropics/claude-code" }
+      }
+    },
+    {
+      "id": "code-review@claude-code-plugins",
+      "name": "Code Review",
+      "description": "Automated multi-agent PR code review with confidence-based filtering",
+      "author": "Boris Cherny",
+      "homepage": "https://github.com/anthropics/claude-code/tree/main/plugins/code-review",
+      "tags": ["productivity", "review"],
+      "marketplace": {
+        "id": "claude-code-plugins",
+        "source": { "source": "github", "repo": "anthropics/claude-code" }
+      }
+    },
+    {
+      "id": "feature-dev@claude-code-plugins",
+      "name": "Feature Dev",
+      "description": "Specialized agents for codebase exploration, architecture design, and quality review",
+      "author": "Siddharth Bidasaria",
+      "homepage": "https://github.com/anthropics/claude-code/tree/main/plugins/feature-dev",
+      "tags": ["workflow", "agents"],
+      "recommendedFor": ["frontend", "backend"],
+      "marketplace": {
+        "id": "claude-code-plugins",
+        "source": { "source": "github", "repo": "anthropics/claude-code" }
+      }
+    }
+  ],
+  "presets": [
+    {
+      "id": "frontend-dev",
+      "name": "Frontend Dev Stack",
+      "description": "Recommended for React/Vue/Next.js development — workflow + docs + design skills",
+      "pluginIds": [
+        "superpowers@claude-plugins-official",
+        "context7@claude-plugins-official",
+        "frontend-design@claude-code-plugins",
+        "feature-dev@claude-code-plugins"
+      ]
+    },
+    {
+      "id": "backend-dev",
+      "name": "Backend Dev Stack",
+      "description": "For backend/services — workflow + docs + code review",
+      "pluginIds": [
+        "superpowers@claude-plugins-official",
+        "context7@claude-plugins-official",
+        "code-review@claude-code-plugins",
+        "feature-dev@claude-code-plugins"
+      ]
+    },
+    {
+      "id": "minimal",
+      "name": "Minimal Workflow",
+      "description": "Just the basics — Superpowers for discipline + Context7 for docs",
+      "pluginIds": [
+        "superpowers@claude-plugins-official",
+        "context7@claude-plugins-official"
+      ]
+    }
+  ]
+}
